@@ -173,6 +173,7 @@
             <button class="category-btn" onclick="filterGames('arcade')">อาร์เคด</button>
             <button class="category-btn" onclick="filterGames('racing')">แข่งรถ</button>
             <button class="category-btn" onclick="filterGames('sports')">กีฬา</button>
+            <button class="category-btn" onclick="filterGames('education')">การศึกษา</button>
         </div>
 
         <div class="games-grid" id="gamesGrid">
@@ -187,6 +188,13 @@
     <script>
         // ข้อมูลเกม (สามารถเพิ่มเติมได้)
         const games = [
+            {
+                title: "เกมบวกเลข",
+                description: "ทดสอบความเร็วในการคิดเลข ฝึกสมองด้วยโจทย์บวกเลข",
+                category: "education",
+                icon: "🧮",
+                url: "math-game.html"
+            },
             {
                 title: "Snake Game",
                 description: "เกมงูกินอาหารคลาสสิก ควบคุมงูให้เติบโตใหญ่ที่สุด",
@@ -238,7 +246,7 @@
 
             gamesToShow.forEach(game => {
                 const gameCard = `
-                    <div class="game-card" onclick="playGame('${game.title}')">
+                    <div class="game-card" onclick="playGame('${game.url}', '${game.title}')">
                         <div class="game-image">${game.icon}</div>
                         <div class="game-info">
                             <div class="game-title">${game.title}</div>
@@ -268,14 +276,19 @@
                 'puzzle': 'ปริศนา',
                 'arcade': 'อาร์เคด',
                 'racing': 'แข่งรถ',
-                'sports': 'กีฬา'
+                'sports': 'กีฬา',
+                'education': 'การศึกษา'
             };
             return categories[category] || category;
         }
 
         // เล่นเกม
-        function playGame(gameName) {
-            alert(`กำลังเปิดเกม: ${gameName}\n(ในเว็บไซต์จริงจะลิงก์ไปหน้าเกม)`);
+        function playGame(url, gameName) {
+            if (url === '#') {
+                alert(`กำลังเปิดเกม: ${gameName}\n(เกมนี้กำลังพัฒนา)`);
+            } else {
+                window.location.href = url;
+            }
         }
 
         // ค้นหาเกม

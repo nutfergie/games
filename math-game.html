@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เกมบวกเลข - Math Game</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .game-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            color: white;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        .question-box {
+            text-align: center;
+            padding: 40px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .question {
+            font-size: 3em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .answer-input {
+            width: 100%;
+            max-width: 300px;
+            padding: 15px;
+            font-size: 2em;
+            text-align: center;
+            border: 3px solid #667eea;
+            border-radius: 10px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .answer-input:focus {
+            border-color: #764ba2;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.3);
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-skip {
+            background: #e0e0e0;
+            color: #666;
+        }
+
+        .btn-skip:hover {
+            background: #d0d0d0;
+            transform: translateY(-2px);
+        }
+
+        .btn-back {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1em;
+            background: #6c757d;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .btn-back:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        .feedback {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1.3em;
+            font-weight: bold;
+            min-height: 30px;
+        }
+
+        .correct {
+            color: #28a745;
+        }
+
+        .incorrect {
+            color: #dc3545;
+        }
+
+        .game-over {
+            display: none;
+            text-align: center;
+        }
+
+        .game-over h2 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .final-score {
+            font-size: 4em;
+            font-weight: bold;
+            color: #764ba2;
+            margin: 20px 0;
+        }
+
+        .game-over p {
+            font-size: 1.3em;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .btn-restart {
+            width: 100%;
+            padding: 20px;
+            font-size: 1.3em;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .btn-restart:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .difficulty {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .difficulty label {
+            display: block;
+            margin-bottom: 10px;
+            color: #666;
+            font-weight: bold;
+        }
+
+        .difficulty select {
+            padding: 10px 20px;
+            font-size: 1em;
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .pulse {
+            animation: pulse 0.5s;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="game-container">
+            <div class="header">
+                <h1>🧮 เกมบวกเลข</h1>
+                <p>ทดสอบความเร็วในการคิดเลขของคุณ!</p>
+            </div>
+
+            <div class="difficulty" id="difficultySelect">
+                <label for="level">เลือกระดับความยาก:</label>
+                <select id="level" onchange="startGame()">
+                    <option value="easy">ง่าย (1-10)</option>
+                    <option value="medium">กลาง (1-50)</option>
+                    <option value="hard">ยาก (1-100)</option>
+                </select>
+            </div>
+
+            <div id="gamePlay" style="display: none;">
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-label">คะแนน</div>
+                        <div class="stat-value" id="score">0</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">เวลา</div>
+                        <div class="stat-value" id="timer">60</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">ข้อที่</div>
+                        <div class="stat-value" id="questionNum">1</div>
+                    </div>
+                </div>
+
+                <div class="question-box">
+                    <div class="question" id="question">5 + 3 = ?</div>
+                    <input type="number" id="answerInput" class="answer-input" placeholder="?" autofocus>
+                </div>
+
+                <div class="buttons">
+                    <button class="btn btn-submit" onclick="checkAnswer()">ตอบ ✓</button>
+                    <button class="btn btn-skip" onclick="skipQuestion()">ข้าม →</button>
+                </div>
+
+                <div class="feedback" id="feedback"></div>
+            </div>
+
+            <div class="game-over" id="gameOver">
+                <h2>🎉 เกมจบแล้ว!</h2>
+                <div class="final-score" id="finalScore">0</div>
+                <p id="finalMessage">คะแนนของคุณ</p>
+                <button class="btn-restart" onclick="restartGame()">เล่นอีกครั้ง</button>
+            </div>
+
+            <button class="btn-back" onclick="goBack()">← กลับหน้าหลัก</button>
+        </div>
+    </div>
+
+    <script>
+        let score = 0;
+        let timeLeft = 60;
+        let currentQuestion = 1;
+        let correctAnswer = 0;
+        let timerInterval;
+        let maxNumber = 10;
+
+        // เริ่มเกม
+        function startGame() {
+            const level = document.getElementById('level').value;
+
+            // ตั้งค่าตามระดับความยาก
+            switch(level) {
+                case 'easy':
+                    maxNumber = 10;
+                    timeLeft = 60;
+                    break;
+                case 'medium':
+                    maxNumber = 50;
+                    timeLeft = 45;
+                    break;
+                case 'hard':
+                    maxNumber = 100;
+                    timeLeft = 30;
+                    break;
+            }
+
+            // รีเซ็ตค่า
+            score = 0;
+            currentQuestion = 1;
+            timeLeft = timeLeft;
+
+            // แสดงหน้าเล่นเกม
+            document.getElementById('difficultySelect').style.display = 'none';
+            document.getElementById('gamePlay').style.display = 'block';
+            document.getElementById('gameOver').style.display = 'none';
+
+            // อัพเดทค่าเริ่มต้น
+            document.getElementById('score').textContent = score;
+            document.getElementById('timer').textContent = timeLeft;
+            document.getElementById('questionNum').textContent = currentQuestion;
+
+            // สร้างโจทย์แรก
+            generateQuestion();
+
+            // เริ่มนับเวลา
+            startTimer();
+
+            // โฟกัสที่ช่องตอบ
+            document.getElementById('answerInput').focus();
+        }
+
+        // สร้างโจทย์
+        function generateQuestion() {
+            const num1 = Math.floor(Math.random() * maxNumber) + 1;
+            const num2 = Math.floor(Math.random() * maxNumber) + 1;
+            correctAnswer = num1 + num2;
+
+            document.getElementById('question').textContent = `${num1} + ${num2} = ?`;
+            document.getElementById('answerInput').value = '';
+            document.getElementById('feedback').textContent = '';
+        }
+
+        // ตรวจสอบคำตอบ
+        function checkAnswer() {
+            const userAnswer = parseInt(document.getElementById('answerInput').value);
+            const feedback = document.getElementById('feedback');
+
+            if (isNaN(userAnswer)) {
+                feedback.textContent = '⚠️ กรุณาใส่ตัวเลข';
+                feedback.className = 'feedback incorrect';
+                return;
+            }
+
+            if (userAnswer === correctAnswer) {
+                score += 10;
+                feedback.textContent = '✓ ถูกต้อง! เก่งมาก!';
+                feedback.className = 'feedback correct';
+                document.getElementById('score').textContent = score;
+
+                // เอฟเฟกต์
+                document.querySelector('.question-box').classList.add('pulse');
+                setTimeout(() => {
+                    document.querySelector('.question-box').classList.remove('pulse');
+                }, 500);
+
+                // โจทย์ใหม่
+                setTimeout(() => {
+                    currentQuestion++;
+                    document.getElementById('questionNum').textContent = currentQuestion;
+                    generateQuestion();
+                    document.getElementById('answerInput').focus();
+                }, 1000);
+            } else {
+                feedback.textContent = `✗ ผิด! คำตอบที่ถูกคือ ${correctAnswer}`;
+                feedback.className = 'feedback incorrect';
+
+                // โจทย์ใหม่
+                setTimeout(() => {
+                    currentQuestion++;
+                    document.getElementById('questionNum').textContent = currentQuestion;
+                    generateQuestion();
+                    document.getElementById('answerInput').focus();
+                }, 1500);
+            }
+        }
+
+        // ข้ามโจทย์
+        function skipQuestion() {
+            currentQuestion++;
+            document.getElementById('questionNum').textContent = currentQuestion;
+            generateQuestion();
+            document.getElementById('answerInput').focus();
+        }
+
+        // นับเวลา
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                document.getElementById('timer').textContent = timeLeft;
+
+                // เปลี่ยนสีเมื่อเวลาใกล้หมด
+                if (timeLeft <= 10) {
+                    document.getElementById('timer').style.color = '#dc3545';
+                }
+
+                if (timeLeft <= 0) {
+                    endGame();
+                }
+            }, 1000);
+        }
+
+        // จบเกม
+        function endGame() {
+            clearInterval(timerInterval);
+            document.getElementById('gamePlay').style.display = 'none';
+            document.getElementById('gameOver').style.display = 'block';
+            document.getElementById('finalScore').textContent = score;
+
+            // ข้อความตามคะแนน
+            let message = '';
+            if (score >= 200) {
+                message = '🏆 ยอดเยี่ยม! คุณเป็นอัจฉริยะคณิตศาสตร์!';
+            } else if (score >= 150) {
+                message = '🌟 เยี่ยมมาก! คุณทำได้ดีมาก!';
+            } else if (score >= 100) {
+                message = '👍 ดีมาก! คุณมีความสามารถ!';
+            } else if (score >= 50) {
+                message = '😊 ดีใจที่คุณพยายาม! ฝึกต่อไปนะ!';
+            } else {
+                message = '💪 อย่าท้อแท้! ลองใหม่อีกครั้ง!';
+            }
+            document.getElementById('finalMessage').textContent = message;
+        }
+
+        // เริ่มเกมใหม่
+        function restartGame() {
+            document.getElementById('difficultySelect').style.display = 'block';
+            document.getElementById('gamePlay').style.display = 'none';
+            document.getElementById('gameOver').style.display = 'none';
+            document.getElementById('timer').style.color = 'white';
+        }
+
+        // กลับหน้าหลัก
+        function goBack() {
+            window.location.href = 'index.html';
+        }
+
+        // กด Enter เพื่อตอบ
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('answerInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    checkAnswer();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
