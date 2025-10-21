@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เกมจับคู่ไพ่ - Memory Card Game</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .game-info {
+            background: rgba(255,255,255,0.2);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            color: white;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .info-item {
+            text-align: center;
+        }
+
+        .info-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #667eea;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255,255,255,0.3);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        .game-board {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .card {
+            aspect-ratio: 1;
+            background: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3em;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            position: relative;
+            transform-style: preserve-3d;
+        }
+
+        .card:hover:not(.flipped):not(.matched) {
+            transform: scale(1.05);
+        }
+
+        .card.flipped,
+        .card.matched {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .card.matched {
+            animation: match 0.5s ease;
+            opacity: 0.8;
+        }
+
+        .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            color: white;
+            font-size: 2em;
+            transition: all 0.3s;
+        }
+
+        .card.flipped .card-back,
+        .card.matched .card-back {
+            display: none;
+        }
+
+        @keyframes match {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1) rotate(5deg);
+            }
+        }
+
+        .victory-message {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            z-index: 1000;
+            animation: popup 0.5s ease;
+        }
+
+        .victory-message.show {
+            display: block;
+        }
+
+        @keyframes popup {
+            0% {
+                transform: translate(-50%, -50%) scale(0);
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        .victory-message h2 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .victory-message p {
+            font-size: 1.2em;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
+        }
+
+        .overlay.show {
+            display: block;
+        }
+
+        @media (max-width: 600px) {
+            .game-board {
+                gap: 10px;
+            }
+
+            .card {
+                font-size: 2em;
+            }
+
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .info-value {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎴 เกมจับคู่ไพ่</h1>
+            <p>พลิกไพ่หาคู่ให้หมดก่อนหมดเวลา!</p>
+        </header>
+
+        <div class="game-info">
+            <div class="info-item">
+                <div class="info-label">เวลา</div>
+                <div class="info-value" id="timer">0:00</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">จำนวนครั้ง</div>
+                <div class="info-value" id="moves">0</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">คู่ที่จับได้</div>
+                <div class="info-value" id="matched">0/8</div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="btn btn-primary" onclick="startGame()">เริ่มเกมใหม่</button>
+            <button class="btn btn-secondary" onclick="goHome()">กลับหน้าหลัก</button>
+        </div>
+
+        <div class="game-board" id="gameBoard">
+            <!-- Cards will be generated here -->
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+    <div class="victory-message" id="victoryMessage">
+        <h2>🎉 ยินดีด้วย!</h2>
+        <p>คุณจับคู่ไพ่ได้หมดแล้ว!</p>
+        <p id="finalStats"></p>
+        <button class="btn btn-primary" onclick="startGame()">เล่นอีกครั้ง</button>
+    </div>
+
+    <script>
+        // สัญลักษณ์ไพ่ (8 คู่)
+        const cardSymbols = ['🎮', '🎯', '🎨', '🎭', '🎪', '🎸', '🎺', '🎹'];
+
+        let cards = [];
+        let flippedCards = [];
+        let matchedPairs = 0;
+        let moves = 0;
+        let timer = 0;
+        let timerInterval = null;
+        let gameStarted = false;
+
+        // สร้างไพ่
+        function createCards() {
+            const allCards = [...cardSymbols, ...cardSymbols];
+            return allCards.sort(() => Math.random() - 0.5);
+        }
+
+        // เริ่มเกมใหม่
+        function startGame() {
+            // รีเซ็ตตัวแปร
+            cards = createCards();
+            flippedCards = [];
+            matchedPairs = 0;
+            moves = 0;
+            timer = 0;
+            gameStarted = false;
+
+            // รีเซ็ต UI
+            document.getElementById('moves').textContent = '0';
+            document.getElementById('matched').textContent = '0/8';
+            document.getElementById('timer').textContent = '0:00';
+            document.getElementById('overlay').classList.remove('show');
+            document.getElementById('victoryMessage').classList.remove('show');
+
+            // หยุด timer เดิม
+            if (timerInterval) {
+                clearInterval(timerInterval);
+            }
+
+            // สร้างการ์ด
+            renderBoard();
+        }
+
+        // แสดงกระดาน
+        function renderBoard() {
+            const board = document.getElementById('gameBoard');
+            board.innerHTML = '';
+
+            cards.forEach((symbol, index) => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.dataset.index = index;
+                card.innerHTML = `
+                    <div class="card-back">❓</div>
+                    <div class="card-front">${symbol}</div>
+                `;
+                card.addEventListener('click', () => flipCard(index));
+                board.appendChild(card);
+            });
+        }
+
+        // เริ่ม timer
+        function startTimer() {
+            if (!gameStarted) {
+                gameStarted = true;
+                timerInterval = setInterval(() => {
+                    timer++;
+                    const minutes = Math.floor(timer / 60);
+                    const seconds = timer % 60;
+                    document.getElementById('timer').textContent =
+                        `${minutes}:${seconds.toString().padStart(2, '0')}`;
+                }, 1000);
+            }
+        }
+
+        // พลิกไพ่
+        function flipCard(index) {
+            // ตรวจสอบว่าไพ่สามารถพลิกได้หรือไม่
+            const cardElement = document.querySelector(`[data-index="${index}"]`);
+            if (flippedCards.length >= 2 ||
+                cardElement.classList.contains('flipped') ||
+                cardElement.classList.contains('matched')) {
+                return;
+            }
+
+            // เริ่ม timer ในครั้งแรกที่พลิกไพ่
+            startTimer();
+
+            // พลิกไพ่
+            cardElement.classList.add('flipped');
+            flippedCards.push({ index, symbol: cards[index], element: cardElement });
+
+            // ถ้าพลิก 2 ใบแล้ว ตรวจสอบว่าตรงกันหรือไม่
+            if (flippedCards.length === 2) {
+                moves++;
+                document.getElementById('moves').textContent = moves;
+                checkMatch();
+            }
+        }
+
+        // ตรวจสอบการจับคู่
+        function checkMatch() {
+            const [card1, card2] = flippedCards;
+
+            if (card1.symbol === card2.symbol) {
+                // ตรงกัน!
+                card1.element.classList.add('matched');
+                card2.element.classList.add('matched');
+                matchedPairs++;
+                document.getElementById('matched').textContent = `${matchedPairs}/8`;
+                flippedCards = [];
+
+                // ตรวจสอบว่าชนะหรือยัง
+                if (matchedPairs === 8) {
+                    setTimeout(showVictory, 500);
+                }
+            } else {
+                // ไม่ตรงกัน พลิกกลับ
+                setTimeout(() => {
+                    card1.element.classList.remove('flipped');
+                    card2.element.classList.remove('flipped');
+                    flippedCards = [];
+                }, 1000);
+            }
+        }
+
+        // แสดงข้อความชนะ
+        function showVictory() {
+            clearInterval(timerInterval);
+            const minutes = Math.floor(timer / 60);
+            const seconds = timer % 60;
+            document.getElementById('finalStats').innerHTML = `
+                เวลาที่ใช้: ${minutes}:${seconds.toString().padStart(2, '0')}<br>
+                จำนวนครั้งที่พลิก: ${moves} ครั้ง
+            `;
+            document.getElementById('overlay').classList.add('show');
+            document.getElementById('victoryMessage').classList.add('show');
+        }
+
+        // กลับหน้าหลัก
+        function goHome() {
+            window.location.href = 'index.html';
+        }
+
+        // เริ่มเกมทันทีที่โหลดหน้า
+        startGame();
+    </script>
+</body>
+</html>

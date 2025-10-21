@@ -188,6 +188,13 @@
         // ข้อมูลเกม (สามารถเพิ่มเติมได้)
         const games = [
             {
+                title: "เกมจับคู่ไพ่",
+                description: "เกมฝึกสมอง จับคู่ไพ่ให้หมด ทดสอบความจำของคุณ",
+                category: "puzzle",
+                icon: "🎴",
+                url: "card-matching.html"
+            },
+            {
                 title: "Snake Game",
                 description: "เกมงูกินอาหารคลาสสิก ควบคุมงูให้เติบโตใหญ่ที่สุด",
                 category: "arcade",
@@ -238,7 +245,7 @@
 
             gamesToShow.forEach(game => {
                 const gameCard = `
-                    <div class="game-card" onclick="playGame('${game.title}')">
+                    <div class="game-card" onclick="playGame('${game.title}', '${game.url}')">
                         <div class="game-image">${game.icon}</div>
                         <div class="game-info">
                             <div class="game-title">${game.title}</div>
@@ -274,8 +281,12 @@
         }
 
         // เล่นเกม
-        function playGame(gameName) {
-            alert(`กำลังเปิดเกม: ${gameName}\n(ในเว็บไซต์จริงจะลิงก์ไปหน้าเกม)`);
+        function playGame(gameName, url) {
+            if (url && url !== '#') {
+                window.location.href = url;
+            } else {
+                alert(`เกม "${gameName}" กำลังพัฒนา กรุณารอติดตาม!`);
+            }
         }
 
         // ค้นหาเกม
