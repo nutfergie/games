@@ -199,7 +199,7 @@
                 description: "เกม OX สุดคลาสสิก ท้าเพื่อนมาเล่นกัน",
                 category: "puzzle",
                 icon: "⭕",
-                url: "#"
+                url: "tictactoe.html"
             },
             {
                 title: "Tetris",
@@ -275,7 +275,12 @@
 
         // เล่นเกม
         function playGame(gameName) {
-            alert(`กำลังเปิดเกม: ${gameName}\n(ในเว็บไซต์จริงจะลิงก์ไปหน้าเกม)`);
+            const game = games.find(g => g.title === gameName);
+            if (game && game.url !== '#') {
+                window.location.href = game.url;
+            } else {
+                alert(`กำลังเปิดเกม: ${gameName}\n(เกมนี้กำลังพัฒนา)`);
+            }
         }
 
         // ค้นหาเกม
