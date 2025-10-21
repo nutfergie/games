@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Center - รวมเกมออนไลน์</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            padding: 20px;
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .search-bar {
+            max-width: 600px;
+            margin: 0 auto 40px;
+            padding: 15px;
+            background: white;
+            border-radius: 50px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .search-bar input {
+            width: 100%;
+            border: none;
+            outline: none;
+            font-size: 1.1em;
+            padding: 5px 15px;
+        }
+
+        .categories {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            padding: 12px 25px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid white;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        .category-btn:hover {
+            background: white;
+            color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .game-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .game-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3em;
+        }
+
+        .game-info {
+            padding: 20px;
+        }
+
+        .game-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .game-description {
+            color: #666;
+            font-size: 0.95em;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .game-category {
+            display: inline-block;
+            padding: 5px 15px;
+            background: #667eea;
+            color: white;
+            border-radius: 15px;
+            font-size: 0.85em;
+            margin-right: 5px;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        footer p {
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎮 Game Center</h1>
+            <p>รวมเกมออนไลน์สุดมันส์ เล่นฟรีทุกเกม!</p>
+        </header>
+
+        <div class="search-bar">
+            <input type="text" placeholder="🔍 ค้นหาเกมที่คุณชอบ..." id="searchInput">
+        </div>
+
+        <div class="categories">
+            <button class="category-btn" onclick="filterGames('all')">ทั้งหมด</button>
+            <button class="category-btn" onclick="filterGames('action')">แอคชั่น</button>
+            <button class="category-btn" onclick="filterGames('puzzle')">ปริศนา</button>
+            <button class="category-btn" onclick="filterGames('arcade')">อาร์เคด</button>
+            <button class="category-btn" onclick="filterGames('racing')">แข่งรถ</button>
+            <button class="category-btn" onclick="filterGames('sports')">กีฬา</button>
+        </div>
+
+        <div class="games-grid" id="gamesGrid">
+            <!-- เกมจะถูกเพิ่มที่นี่ -->
+        </div>
+
+        <footer>
+            <p>© 2025 Game Center - สนุกกับเกมออนไลน์ฟรี!</p>
+        </footer>
+    </div>
+
+    <script>
+        // ข้อมูลเกม (สามารถเพิ่มเติมได้)
+        const games = [
+            {
+                title: "Snake Game",
+                description: "เกมงูกินอาหารคลาสสิก ควบคุมงูให้เติบโตใหญ่ที่สุด",
+                category: "arcade",
+                icon: "🐍",
+                url: "#"
+            },
+            {
+                title: "Tic Tac Toe",
+                description: "เกม OX สุดคลาสสิก ท้าเพื่อนมาเล่นกัน",
+                category: "puzzle",
+                icon: "⭕",
+                url: "#"
+            },
+            {
+                title: "Tetris",
+                description: "เรียงบลอกสุดฮิต เล่นได้ไม่มีเบื่อ",
+                category: "puzzle",
+                icon: "🧱",
+                url: "#"
+            },
+            {
+                title: "Space Invaders",
+                description: "ยิงเอเลี่ยนป้องกันโลก เกมยิงอวกาศสุดมัน",
+                category: "action",
+                icon: "👾",
+                url: "#"
+            },
+            {
+                title: "Racing Game",
+                description: "แข่งรถความเร็วสูง ขับผ่านคู่แข่งไปให้ได้",
+                category: "racing",
+                icon: "🏎️",
+                url: "#"
+            },
+            {
+                title: "Pong",
+                description: "เกมปิงปองคลาสสิก เล่นง่ายสนุกไม่มีเบื่อ",
+                category: "sports",
+                icon: "🏓",
+                url: "#"
+            }
+        ];
+
+        // แสดงเกมทั้งหมด
+        function displayGames(gamesToShow) {
+            const gamesGrid = document.getElementById('gamesGrid');
+            gamesGrid.innerHTML = '';
+
+            gamesToShow.forEach(game => {
+                const gameCard = `
+                    <div class="game-card" onclick="playGame('${game.title}')">
+                        <div class="game-image">${game.icon}</div>
+                        <div class="game-info">
+                            <div class="game-title">${game.title}</div>
+                            <div class="game-description">${game.description}</div>
+                            <span class="game-category">${getCategoryName(game.category)}</span>
+                        </div>
+                    </div>
+                `;
+                gamesGrid.innerHTML += gameCard;
+            });
+        }
+
+        // กรองเกมตามหมวดหมู่
+        function filterGames(category) {
+            if (category === 'all') {
+                displayGames(games);
+            } else {
+                const filtered = games.filter(game => game.category === category);
+                displayGames(filtered);
+            }
+        }
+
+        // แปลชื่อหมวดหมู่
+        function getCategoryName(category) {
+            const categories = {
+                'action': 'แอคชั่น',
+                'puzzle': 'ปริศนา',
+                'arcade': 'อาร์เคด',
+                'racing': 'แข่งรถ',
+                'sports': 'กีฬา'
+            };
+            return categories[category] || category;
+        }
+
+        // เล่นเกม
+        function playGame(gameName) {
+            alert(`กำลังเปิดเกม: ${gameName}\n(ในเว็บไซต์จริงจะลิงก์ไปหน้าเกม)`);
+        }
+
+        // ค้นหาเกม
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const filtered = games.filter(game =>
+                game.title.toLowerCase().includes(searchTerm) ||
+                game.description.toLowerCase().includes(searchTerm)
+            );
+            displayGames(filtered);
+        });
+
+        // แสดงเกมทั้งหมดตอนเริ่มต้น
+        displayGames(games);
+    </script>
+</body>
+</html>
